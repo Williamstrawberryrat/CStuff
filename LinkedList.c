@@ -17,3 +17,14 @@ Node* createNode(int data) {
     return newNode;
 }
 
+void free_node(Node **p_node){
+    if (!p_node){
+        return;
+    } else if (!*p_node){
+        return;
+    }
+    Node *delete = *p_node;
+    *p_node = delete -> next;
+    free(delete);
+}
+
