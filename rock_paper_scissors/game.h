@@ -4,6 +4,14 @@
 #define PAPER 66
 #define SCISSORS 99
 
+int cmp(char *string, char *target);
+
+int len(const char *string);
+
+void copy(char *dest, char *src);
+
+void tolowercase(char **string, int length);
+
 int computer_choice(void);
 
 int translate_choice_string_to_num(char *);

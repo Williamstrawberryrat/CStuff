@@ -6,7 +6,7 @@
 
 #define MAX_CHARACTERS 1024
 
-static int cmp(char *string, char *target){
+int cmp(char *string, char *target){
     if (!target || !string){
         perror("Invalid arguments passed for compare.\n");
         exit(EXIT_FAILURE);
@@ -25,7 +25,7 @@ static int cmp(char *string, char *target){
     }
 }
 
-static int len(const char *string){
+int len(const char *string){
     if (!string){
         perror("Invalid arguments passed for compare.\n");
         exit(EXIT_FAILURE);
@@ -44,7 +44,7 @@ static int len(const char *string){
     }
 }
 
-static void copy(char *dest, char *src){
+void copy(char *dest, char *src){
     if (!dest || !src){
         return;
     } else {
@@ -60,10 +60,13 @@ static void copy(char *dest, char *src){
     }
 }
 
-static void tolowercase(char **string, int length){
+void tolowercase(char **string, int length){
     if (!string || length <= 0){
         return;
     } else {
+        if (length > len(*string)){
+            length = len(*string);
+        }
         for (int i = 0; i < length; i++){
             char *c = *string + i;
             if (*c < 97){
@@ -122,7 +125,9 @@ void who_won(int computer, int player, int *computer_wins, int *player_wins){
     if (!computer_wins || !player_wins){
         return;
     }
-    result = computer - player > 33 ? -(computer - player) : computer - player;
+    result = computer - player > 33 ? -(computer - player) : 
+                computer - player < -33 ? -(computer - player) : computer - player;
+    
     translate_choice_num_to_string(computer, computer_choice);
     translate_choice_num_to_string(player, player_choice);
 
