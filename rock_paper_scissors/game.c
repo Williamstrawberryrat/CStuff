@@ -60,11 +60,16 @@ static void copy(char *dest, char *src){
     }
 }
 
-static void tolowercase(char *string, int length){
+static void tolowercase(char **string, int length){
     if (!string || length <= 0){
         return;
     } else {
-
+        for (int i = 0; i < length; i++){
+            char *c = *string + i;
+            if (*c < 97){
+                *c += 32;
+            }
+        }
     }
 }
 
@@ -74,7 +79,7 @@ int computer_choice(void){
     srand(time(NULL));
     choice = (rand() % (ub - lb + 1) + lb);
 
-    return choice;
+    return choice <= ROCK ? ROCK : choice <= PAPER ? PAPER: SCISSORS;
 }
 
 int translate_choice_string_to_num(char *string){
@@ -83,11 +88,51 @@ int translate_choice_string_to_num(char *string){
     if (!string){
         perror("No string was given for translating string to num.\n");
     } else {
-        int compare;
-
+        tolowercase(&string, len(string));
+        if (cmp(string, "rock") == 0){
+            return ROCK;
+        } else if (cmp(string, "paper") == 0){
+            return PAPER;
+        } else if (cmp(string, "scissors") == 0){
+            return SCISSORS;
+        } else {
+            perror("Something other than \"rock\", \"paper\", and \"scissors\" was given.\n");
+            return ROCK + PAPER + SCISSORS;
+        }
     }
 }
 
-int translate_choice_num_to_string(int, char *result);
+int translate_choice_num_to_string(int choice, char *result){
+    if (choice == ROCK){
+        copy(result, "ROCK");
+    } else if (choice == PAPER){
+        copy(result, "PAPER");
+    } else if (choice == SCISSORS){
+        copy(result, "SCISSORS");
+    } else {
+        copy(result, "OTHER");
+    }
+    return 0;
+}
 
-void who_won(int computer, int player, int *computer_wins, int *player_wins);
+void who_won(int computer, int player, int *computer_wins, int *player_wins){
+    int result;
+    char player_choice[10], computer_choice[10];
+
+    if (!computer_wins || !player_wins){
+        return;
+    }
+    result = computer - player > 33 ? -(computer - player) : computer - player;
+    translate_choice_num_to_string(computer, computer_choice);
+    translate_choice_num_to_string(player, player_choice);
+
+    if (result < 0){
+        printf("COMPUTER WINS: %s vs %s\n", player_choice, computer_choice);
+        (*computer_wins)++;
+    } else if (result > 0){
+        printf("PLAYER WINS: %s vs %s\n", player_choice, computer_choice);
+        (*player_wins)++;
+    } else {
+        printf("TIE: %s vs %s\n", player_choice, computer_choice);
+    }
+}

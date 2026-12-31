@@ -2,7 +2,7 @@
 #define MAX_NUM 101
 #define ROCK 33
 #define PAPER 66
-#define SCISSORS 100
+#define SCISSORS 99
 
 int computer_choice(void);
 
